@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:mysql://host.docker.internal:3306/apachekafkadb?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+  kafka:
+    bootstrap-servers: broker:9092   # your Docker broker
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    properties:
+      spring.json.add.type.headers: false
+  jpa:
+    hibernate:
+      ddl-auto: none   # table already exists
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+
+server:
+  port: 8081
